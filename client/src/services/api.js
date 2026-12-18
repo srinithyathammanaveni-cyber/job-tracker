@@ -1,5 +1,5 @@
 // In dev, Vite proxies /api. In production, VITE_API_URL points to the deployed backend.
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "https://job-tracker-qax5.onrender.com").replace(/\/$/, "");
 const BASE = `${API_URL}/api/applications`;
 
 async function request(url, options = {}) {
