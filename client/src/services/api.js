@@ -1,5 +1,6 @@
-// All HTTP calls live here, so components never touch fetch directly.
-const BASE = "/api/applications";
+// In dev, Vite proxies /api. In production, VITE_API_URL points to the deployed backend.
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const BASE = `${API_URL}/api/applications`;
 
 async function request(url, options = {}) {
   const res = await fetch(url, {
@@ -8,7 +9,6 @@ async function request(url, options = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    // Combine field errors from the server into one readable message
     const detail = data.errors ? data.errors.map((e) => e.message).join(", ") : data.message;
     throw new Error(detail || "Something went wrong");
   }
